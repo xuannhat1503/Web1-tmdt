@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      :root {
+        --color-black: #000000;
+        --color-white: #ffffff;
+        --color-text-main: #212322;
+        --color-text-gray: #666666;
+        --color-border: #e5e5e5;
+        --font-main: "Inter", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: var(--font-main);
+        color: var(--color-text-main);
+        background-color: var(--color-white);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Utility for hiding scrollbars but allowing scroll */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      #header {
+        width: 100%;
+        position: relative;
+        z-index: 100;
+      }
+
+      .top-bar {
+        background-color: var(--color-black);
+        color: var(--color-white);
+        text-align: center;
+        padding: 8px 0;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+      }
+
+      .main-header {
+        background-color: var(--color-white);
+        border-bottom: 1px solid #f0f0f0;
+        padding: 20px 0;
+      }
+
+      .header-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+      }
+
+      .logo img {
+        height: 48px;
+        width: auto;
+      }
+
+      .main-nav ul {
+        display: flex;
+        gap: 30px;
+      }
+
+      .main-nav a {
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .search-bar {
+        display: flex;
+        align-items: center;
+        border: 1px solid #000;
+        border-radius: 20px;
+        padding: 5px 15px;
+        width: 200px;
+      }
+
+      .search-bar input {
+        border: none;
+        outline: none;
+        font-size: 11px;
+        width: 100%;
+        color: #666;
+      }
+
+      .search-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+      }
+
+      .action-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .action-item {
+        font-size: 11px;
+        font-weight: 600;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        position: relative;
+        cursor: pointer;
+      }
+
+      .icon-link img {
+        height: 18px;
+        width: auto;
+      }
+
+      .badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: transparent;
+        color: #000;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .language {
+        position: relative;
+      }
+
+      .lang-dropdown {
+        display: none; /* Simplified for layout */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: white;
+        border: 1px solid #ddd;
+        padding: 5px;
+      }
+
+      @media (max-width: 1024px) {
+        .main-nav {
+          display: none;
+        } /* Simplified responsive behavior */
+        .header-actions {
+          gap: 15px;
+        }
+        .search-bar {
+          width: 140px;
+        }
+      }
+
+      #main-content {
+        padding-top: 40px;
+        padding-bottom: 60px;
+      }
+
+      .layout-grid {
+        display: flex;
+        gap: 40px;
+      }
+
+      /* Sidebar Styles */
+      .sidebar {
+        width: 220px;
+        flex-shrink: 0;
+      }
+
+      .filter-group {
+        margin-bottom: 30px;
+        border-bottom: 1px solid transparent; /* Visual spacer */
+      }
+
+      .filter-title {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+      }
+
+      .filter-list {
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .filter-list li {
+        margin-bottom: 8px;
+      }
+
+      .checkbox-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+      }
+
+      .checkbox-box {
+        width: 12px;
+        height: 12px;
+        border: 1px solid #c9c9c9;
+        border-radius: 2px;
+        display: inline-block;
+      }
+
+      .size-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+        margin-bottom: 10px;
+      }
+
+      .size-item {
+        font-size: 12px;
+        text-align: center;
+        padding: 4px 0;
+        cursor: pointer;
+        color: #4b4f54;
+      }
+
+      .size-item:hover {
+        background-color: #f0f0f0;
+      }
+
+      .size-guide-link {
+        font-size: 12px;
+        text-decoration: underline;
+        margin-top: 10px;
+        display: block;
+      }
+
+      .color-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+
+      .color-item {
+        width: 21px;
+        height: 21px;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+
+      .clear-all a {
+        font-size: 12px;
+        text-decoration: underline;
+        color: #666;
+      }
+
+      /* Content Area Styles */
+      .content-area {
+        flex-grow: 1;
+        overflow: hidden; /* Prevent carousel overflow */
+      }
+
+      .section-title {
+        font-size: 16px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+      }
+
+      .recommended-section {
+        position: relative;
+        margin-bottom: 50px;
+      }
+
+      .product-carousel {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        padding-bottom: 20px;
+        scroll-behavior: smooth;
+      }
+
+      .product-card {
+        min-width: 220px;
+        flex-shrink: 0;
+        text-align: center;
+      }
+
+      .product-image {
+        background-color: #f9f9f9;
+        margin-bottom: 15px;
+        height: 210px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .product-image img {
+        max-height: 100%;
+        width: auto;
+      }
+
+      .product-image img.fallback-product {
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        object-fit: contain;
+        padding: 16px;
+      }
+
+      .product-name {
+        font-size: 14px;
+        font-weight: 700;
+        margin: 5px 0;
+      }
+
+      .product-category {
+        font-size: 12px;
+        color: #707070;
+        margin: 0;
+      }
+
+      .product-price {
+        font-size: 14px;
+        color: #666;
+        margin-top: 5px;
+      }
+
+      .carousel-controls {
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        pointer-events: none;
+        transform: translateY(-50%);
+      }
+
+      .carousel-controls button {
+        pointer-events: auto;
+        background: none;
+        border: none;
+        cursor: pointer;
+        opacity: 0.5;
+      }
+
+      .sort-bar {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+        border-top: 1px solid #eee;
+        padding-top: 20px;
+      }
+
+      .sort-label {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .sort-dropdown {
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        padding: 5px 10px;
+        min-width: 140px;
+      }
+
+      .selected-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+      }
+
+      .sort-icon {
+        width: 20px;
+        height: auto;
+      }
+
+      .product-grid-placeholder {
+        min-height: 400px;
+      }
+
+      @media (max-width: 768px) {
+        .layout-grid {
+          flex-direction: column;
+        }
+        .sidebar {
+          width: 100%;
+        }
+        .size-grid,
+        .color-grid {
+          grid-template-columns: repeat(8, 1fr);
+        }
+      }
+
+      #footer {
+        background-color: #fff;
+        border-top: 1px solid #cd0037;
+        font-size: 12px;
+      }
+
+      .footer-top-border {
+        border-bottom: 1px solid #e5e5e5;
+        padding: 20px 0;
+      }
+
+      .footer-top-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .store-locator {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .flagship-text {
+        font-weight: 700;
+        font-size: 14px;
+      }
+
+      .store-name {
+        font-weight: 700;
+      }
+
+      .find-store-btn {
+        border: 1px solid #000;
+        border-radius: 20px;
+        padding: 8px 20px;
+        text-transform: uppercase;
+        font-weight: 600;
+        font-size: 11px;
+      }
+
+      .footer-main {
+        padding: 40px 20px;
+      }
+
+      .footer-columns {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 40px;
+      }
+
+      .footer-col h4 {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #666;
+      }
+
+      .footer-col ul li {
+        margin-bottom: 10px;
+      }
+
+      .footer-col a {
+        color: #212322;
+        text-transform: uppercase;
+        font-weight: 500;
+      }
+
+      .newsletter-col {
+        max-width: 400px;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      .newsletter-title {
+        margin-top: 20px;
+      }
+
+      .newsletter-form .input-group {
+        border: 1px solid #808080;
+        padding: 10px;
+        margin-bottom: 15px;
+      }
+
+      .newsletter-form label {
+        display: block;
+        color: #c2c2c2;
+        font-size: 10px;
+        margin-bottom: 5px;
+      }
+
+      .newsletter-form input[type="email"] {
+        width: 100%;
+        border: none;
+        outline: none;
+      }
+
+      .checkbox-group {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        align-items: flex-start;
+      }
+
+      .checkbox-group label {
+        color: #212322;
+        font-size: 10px;
+        line-height: 1.4;
+      }
+
+      .newsletter-form button {
+        background-color: #000;
+        color: #fff;
+        border: none;
+        padding: 10px 30px;
+        text-transform: uppercase;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .bottom-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .change-location {
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .footer-logo {
+        height: 40px;
+        width: auto;
+        filter: invert(
+          1
+        ); /* Assuming the SVG is black and needs to be white on black bg */
+      }
+
+      .bottom-right {
+        text-align: right;
+        font-size: 10px;
+      }
+
+      .footer-bottom {
+        background-color: #fff;
+        color: #212322;
+        border-top: 1px solid #eee;
+        padding: 20px 0;
+      }
+
+      .footer-logo {
+        filter: none;
+      }
+
+      img.fallback-icon {
+        width: 20px;
+        height: 20px;
+        max-width: none;
+        object-fit: contain;
+      }
+
+      .logo img.fallback-logo {
+        height: 48px;
+        width: auto;
+        max-width: none;
+        object-fit: contain;
+      }
+
+      .footer-logo.fallback-logo {
+        height: 40px;
+        width: auto;
+        max-width: none;
+        object-fit: contain;
+      }
+
+      @media (max-width: 768px) {
+        .footer-columns {
+          flex-direction: column;
+        }
+        .bottom-content {
+          flex-direction: column;
+          gap: 20px;
+          text-align: center;
+        }
+        .bottom-right {
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section id="header">
+      <div class="top-bar">
+        <div class="container">
+          <p>
+            ONLINE SHOPPING IS NOW AVAILABLE! EXPLORE OUR LATEST COLLECTION NOW
+          </p>
+        </div>
+      </div>
+      <header class="main-header">
+        <div class="container header-content">
+          <div class="logo">
+            <img
+              src="${ASSET_PATH}/1ff0468741d80868f225ba015fcebb2d8897bf28.png"
+              alt="Onitsuka Tiger Logo"
+            />
+          </div>
+
+          <nav class="main-nav">
+            <ul>
+              <li><a href="#">NEW</a></li>
+              <li><a href="#">Shoes</a></li>
+              <li><a href="#">MEN</a></li>
+              <li><a href="#">WOMEN</a></li>
+              <li><a href="#">KIDS</a></li>
+              <li><a href="#">BESTSELLERS</a></li>
+            </ul>
+          </nav>
+
+          <div class="header-actions">
+            <div class="search-bar">
+              <input type="text" placeholder="SEARCH..." />
+              <button class="search-btn">
+                <img src="${ASSET_PATH}/2001_4367.svg" alt="Search" />
+              </button>
+            </div>
+
+            <div class="action-links">
+              <div class="action-item language">
+                <span>Language</span>
+                <div class="lang-dropdown">
+                  <span>Vietnamese</span>
+                  <span>English</span>
+                </div>
+              </div>
+              <a href="#" class="action-item">HELP</a>
+              <a href="#" class="action-item icon-link">
+                <img src="${ASSET_PATH}/2001_4395.svg" alt="Store" />
+                <span>STORE</span>
+              </a>
+              <a href="#" class="action-item icon-link">
+                <img src="${ASSET_PATH}/2001_4404.svg" alt="Login" />
+                <span>My Account</span>
+              </a>
+              <a href="#" class="action-item icon-link">
+                <img src="${ASSET_PATH}/2001_4376.svg" alt="Wishlist" />
+                <span class="badge">0</span>
+                <span>WISH LIST</span>
+              </a>
+              <a href="#" class="action-item icon-link">
+                <img src="${ASSET_PATH}/2001_4415.svg" alt="Bag" />
+                <span class="badge">0</span>
+                <span>BAG</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+    </section>
+
+    <section id="main-content">
+      <div class="container layout-grid">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <div class="filter-group">
+            <h3 class="filter-title">Category</h3>
+            <ul class="filter-list">
+              <li><a href="#">New Arrivals</a></li>
+              <li><a href="#">Shoes</a></li>
+              <li><a href="#">Clothing</a></li>
+              <li><a href="#">Accessories</a></li>
+            </ul>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-title">Gender</h3>
+            <ul class="filter-list checkbox-list">
+              <li>
+                <label class="checkbox-item">
+                  <span class="checkbox-box"></span>
+                  <span class="label-text">WOMEN</span>
+                </label>
+              </li>
+              <li>
+                <label class="checkbox-item">
+                  <span class="checkbox-box"></span>
+                  <span class="label-text">UNISEX</span>
+                </label>
+              </li>
+            </ul>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-title">Brands</h3>
+            <ul class="filter-list checkbox-list">
+              <li>
+                <label class="checkbox-item">
+                  <span class="checkbox-box"></span>
+                  <span class="label-text">Onitsuka Tiger</span>
+                </label>
+              </li>
+            </ul>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-title">Size</h3>
+            <div class="size-grid">
+              <div class="size-item">K4</div>
+              <div class="size-item">K4H</div>
+              <div class="size-item">K5</div>
+              <div class="size-item">K5H</div>
+              <div class="size-item">K6</div>
+              <div class="size-item">K7</div>
+              <div class="size-item">K8</div>
+              <div class="size-item">K9</div>
+              <div class="size-item">K10</div>
+              <div class="size-item">K11</div>
+              <div class="size-item">K12</div>
+              <div class="size-item">K13</div>
+              <div class="size-item">1</div>
+              <div class="size-item">1H</div>
+              <div class="size-item">2</div>
+              <div class="size-item">2H</div>
+              <div class="size-item">3</div>
+              <div class="size-item">4</div>
+              <div class="size-item">4H</div>
+              <div class="size-item">5</div>
+              <div class="size-item">5H</div>
+              <div class="size-item">6</div>
+              <div class="size-item">6H</div>
+              <div class="size-item">7</div>
+              <div class="size-item">7H</div>
+              <div class="size-item">8</div>
+              <div class="size-item">8H</div>
+              <div class="size-item">9</div>
+              <div class="size-item">9H</div>
+              <div class="size-item">10</div>
+              <div class="size-item">10H</div>
+              <div class="size-item">11</div>
+              <div class="size-item">11H</div>
+              <div class="size-item">12</div>
+              <div class="size-item">12H</div>
+              <div class="size-item">13</div>
+              <div class="size-item">13H</div>
+              <div class="size-item">14</div>
+            </div>
+            <a href="#" class="size-guide-link">Size Guide</a>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-title">Color</h3>
+            <div class="color-grid">
+              <div
+                class="color-item"
+                style="background-color: #ffffff; border: 1px solid #cdcdcd"
+              ></div>
+              <div class="color-item" style="background-color: #ff5c50"></div>
+              <div class="color-item" style="background-color: #eddfd6"></div>
+              <div class="color-item" style="background-color: #000000"></div>
+              <div class="color-item" style="background-color: #0c7dff"></div>
+              <div class="color-item" style="background-color: #808080"></div>
+              <div class="color-item" style="background-color: #000080"></div>
+              <div class="color-item" style="background-color: #fffdd0"></div>
+              <div class="color-item" style="background-color: #ffed2c"></div>
+              <div class="color-item" style="background-color: #ffd900"></div>
+              <div class="color-item" style="background-color: #ff67a9"></div>
+              <div class="color-item" style="background-color: #3c8049"></div>
+              <div class="color-item" style="background-color: #a66546"></div>
+              <div class="color-item" style="background-color: #c0c0c0"></div>
+              <div class="color-item" style="background-color: #9400d4"></div>
+              <div class="color-item" style="background-color: #fff58c"></div>
+              <div class="color-item" style="background-color: #ffabcb"></div>
+              <div class="color-item" style="background-color: #dfd7c8"></div>
+              <div class="color-item" style="background-color: #ff0080"></div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-title">Price</h3>
+            <ul class="filter-list checkbox-list">
+              <li>
+                <label class="checkbox-item">
+                  <span class="checkbox-box"></span>
+                  <span class="label-text">2.000.000,00 ₫-3.999.999,99 ₫</span>
+                </label>
+              </li>
+              <li>
+                <label class="checkbox-item">
+                  <span class="checkbox-box"></span>
+                  <span class="label-text">4.000.000,00 ₫-5.999.999,99 ₫</span>
+                </label>
+              </li>
+              <li>
+                <label class="checkbox-item">
+                  <span class="checkbox-box"></span>
+                  <span class="label-text">6.000.000,00 ₫-7.999.999,99 ₫</span>
+                </label>
+              </li>
+              <li>
+                <label class="checkbox-item">
+                  <span class="checkbox-box"></span>
+                  <span class="label-text">8.000.000,00 ₫-9.999.999,99 ₫</span>
+                </label>
+              </li>
+            </ul>
+          </div>
+
+          <div class="clear-all">
+            <a href="#">Clear All</a>
+          </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+          <!-- Recommended Section -->
+          <div class="recommended-section">
+            <h2 class="section-title">RECOMMENDED FOR YOU</h2>
+            <div class="product-carousel no-scrollbar">
+              <!-- Product 1 -->
+              <div class="product-card">
+                <div class="product-image">
+                  <img
+                    src="${ASSET_PATH}/f867ff4c6fc31666946735c3883c740e4249c1bb.png"
+                    alt="MEXICO 66"
+                  />
+                </div>
+                <div class="product-info">
+                  <h3 class="product-name">MEXICO 66</h3>
+                  <p class="product-category">UNISEX SHOES</p>
+                  <p class="product-price">3.632.727,00 ₫</p>
+                </div>
+              </div>
+              <!-- Product 2 -->
+              <div class="product-card">
+                <div class="product-image">
+                  <img
+                    src="${ASSET_PATH}/aa0f69cfbd7e7a01fe8b4460a8779f57836bbc03.png"
+                    alt="MEXICO 66 SD"
+                  />
+                </div>
+                <div class="product-info">
+                  <h3 class="product-name">MEXICO 66 SD</h3>
+                  <p class="product-category">UNISEX SHOES</p>
+                  <p class="product-price">4.418.182,00 ₫</p>
+                </div>
+              </div>
+              <!-- Product 3 -->
+              <div class="product-card">
+                <div class="product-image">
+                  <img
+                    src="${ASSET_PATH}/5ec28083b02e6a318025e7420b92a29ac32f7356.png"
+                    alt="MEXICO 66 TGRS"
+                  />
+                </div>
+                <div class="product-info">
+                  <h3 class="product-name">MEXICO 66 TGRS</h3>
+                  <p class="product-category">WOMEN SHOES</p>
+                  <p class="product-price">3.338.182,00 ₫</p>
+                </div>
+              </div>
+              <!-- Product 4 -->
+              <div class="product-card">
+                <div class="product-image">
+                  <img
+                    src="${ASSET_PATH}/0dcd8a1ead90c7f6f2a59cf650a6f944c68195d1.png"
+                    alt="MEXICO 66 SLIP-ON"
+                  />
+                </div>
+                <div class="product-info">
+                  <h3 class="product-name">MEXICO 66 SLIP-ON</h3>
+                  <p class="product-category">UNISEX SHOES</p>
+                  <p class="product-price">2.945.455,00 ₫</p>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-controls">
+              <button class="prev-btn">
+                <img src="${ASSET_PATH}/2001_3152.svg" alt="Prev" />
+              </button>
+              <button class="next-btn">
+                <img src="${ASSET_PATH}/2001_3156.svg" alt="Next" />
+              </button>
+            </div>
+          </div>
+
+          <!-- Sort Bar -->
+          <div class="sort-bar">
+            <span class="sort-label">Sort By</span>
+            <div class="sort-dropdown">
+              <div class="selected-option">
+                <img
+                  src="${ASSET_PATH}/7d79cac59addddfb500201f8536123df7e40949e.png"
+                  alt="flag"
+                  class="sort-icon"
+                />
+                <span>New Arrivals</span>
+              </div>
+            </div>
+            <div class="view-options">
+              <img src="${ASSET_PATH}/2001_3164.svg" alt="View Grid" />
+            </div>
+          </div>
+
+          <!-- Product Grid Placeholder -->
+          <div class="product-grid-placeholder">
+            <!-- The design shows a large empty area for the product list -->
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <section id="footer">
+      <div class="footer-top-border">
+        <div class="container footer-top-content">
+          <div class="store-locator">
+            <span class="flagship-text">FLAGSHIP BOUTIQUE</span>
+            <span class="store-name">ONITSUKA TIGER SAIGON CENTRE</span>
+            <span class="store-address"
+              >TTTM SAIGON CENTRE, Lầu 2-26-29, 67 Lê Lợi, Phường Sài Gòn, Hồ
+              Chí Minh, 70000, Việt Nam</span
+            >
+          </div>
+          <a href="#" class="find-store-btn">Find A Store</a>
+        </div>
+      </div>
+
+      <div class="container footer-main">
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h4>SUPPORT</h4>
+            <ul>
+              <li><a href="#">MY ACCOUNT</a></li>
+              <li><a href="#">STORE FINDER</a></li>
+              <li><a href="#">CONTACT US</a></li>
+              <li><a href="#">ORDER TRACKING</a></li>
+              <li><a href="#">SHIPPING</a></li>
+              <li><a href="#">RETURNS POLICY</a></li>
+              <li><a href="#">SIZE GUIDE</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Account deletion request</a></li>
+              <li><a href="#">How to Place Order</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>SHOP</h4>
+            <ul>
+              <li><a href="#">Shoes</a></li>
+              <li><a href="#">Clothing</a></li>
+              <li><a href="#">Accessories</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>ABOUT</h4>
+            <ul>
+              <li><a href="#">DISCLAIMER</a></li>
+              <li><a href="#">PRIVACY POLICY</a></li>
+              <li><a href="#">COOKIE POLICY</a></li>
+              <li><a href="#">TERMS AND CONDITIONS</a></li>
+              <li><a href="#">PRICES</a></li>
+              <li><a href="#">PAYMENT POLICY</a></li>
+              <li><a href="#">PAYMENT INFORMATION SECURITY POLICY</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col newsletter-col">
+            <h4>FOLLOW US</h4>
+            <div class="social-links">
+              <a href="#"
+                ><img src="${ASSET_PATH}/2001_4284.svg" alt="Facebook"
+              /></a>
+              <a href="#"
+                ><img src="${ASSET_PATH}/2001_4289.svg" alt="Instagram"
+              /></a>
+            </div>
+
+            <h4 class="newsletter-title">NEWSLETTER</h4>
+            <form class="newsletter-form">
+              <div class="input-group">
+                <label for="email">E-mail Address</label>
+                <input type="email" id="email" />
+              </div>
+              <div class="checkbox-group">
+                <input type="checkbox" id="privacy" />
+                <label for="privacy"
+                  >I would like to receive communications from ONITSUKA TIGER -
+                  including for exclusive member services, events, and gear. I
+                  have read, understood and agree to the applicable Privacy
+                  Policy</label
+                >
+              </div>
+              <button type="submit">Subscribe</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container bottom-content">
+          <div class="bottom-left">
+            <a href="#" class="change-location"
+              >Vietnam (English) : CHANGE LOCATION</a
+            >
+          </div>
+          <div class="bottom-center">
+            <img
+              src="${ASSET_PATH}/2001_4332.svg"
+              alt="Onitsuka Tiger Logo"
+              class="footer-logo"
+            />
+          </div>
+          <div class="bottom-right">
+            <p>© 2026 Onitsuka Tiger. All Rights Reserved.</p>
+            <p>ONITSUKA TIGER IS A REGISTERED TRADEMARK OF ASICS CORPORATION</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      (() => {
+        const defaultProductImage =
+          "data:image/svg+xml;utf8," +
+          encodeURIComponent(
+            `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'>
+          <rect width='600' height='400' fill='#f3f3f3'/>
+          <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='#888' font-size='28' font-family='Arial, sans-serif'>Image Unavailable</text>
+        </svg>`,
+          );
+
+        const defaultIconImage =
+          "data:image/svg+xml;utf8," +
+          encodeURIComponent(
+            `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>
+          <rect width='24' height='24' rx='4' fill='#f3f3f3'/>
+          <path d='M6 15l3-3 2 2 4-4 3 3v3H6z' fill='#b8b8b8'/>
+          <circle cx='9' cy='9' r='1.5' fill='#b8b8b8'/>
+        </svg>`,
+          );
+
+        const defaultLogoImage =
+          "data:image/svg+xml;utf8," +
+          encodeURIComponent(
+            `<svg xmlns='http://www.w3.org/2000/svg' width='200' height='50' viewBox='0 0 200 50'>
+          <rect width='200' height='50' fill='#f3f3f3'/>
+          <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='#888' font-size='12' font-family='Arial, sans-serif'>Logo Unavailable</text>
+        </svg>`,
+          );
+
+        const hasTemplateAssetPath = (src) =>
+          src && src.includes("${ASSET_PATH}");
+
+        const getFallbackType = (img) => {
+          if (img.closest(".product-image")) {
+            return "product";
+          }
+
+          if (img.closest(".logo") || img.classList.contains("footer-logo")) {
+            return "logo";
+          }
+
+          if (
+            img.closest(
+              ".search-btn, .icon-link, .carousel-controls, .view-options, .social-links",
+            ) ||
+            img.classList.contains("sort-icon")
+          ) {
+            return "icon";
+          }
+
+          return "product";
+        };
+
+        const applyFallback = (img) => {
+          const fallbackType = getFallbackType(img);
+
+          img.classList.remove("fallback-product", "fallback-icon", "fallback-logo");
+
+          if (fallbackType === "icon") {
+            img.classList.add("fallback-icon");
+            img.src = defaultIconImage;
+            return;
+          }
+
+          if (fallbackType === "logo") {
+            img.classList.add("fallback-logo");
+            img.src = defaultLogoImage;
+            return;
+          }
+
+          img.classList.add("fallback-product");
+          img.src = defaultProductImage;
+        };
+
+        document.querySelectorAll("img").forEach((img) => {
+          const originalSrc = img.getAttribute("src") || "";
+
+          if (!originalSrc || hasTemplateAssetPath(originalSrc)) {
+            applyFallback(img);
+          }
+
+          img.addEventListener("error", () => {
+            if (img.dataset.fallbackApplied === "true") {
+              return;
+            }
+
+            img.dataset.fallbackApplied = "true";
+            applyFallback(img);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
